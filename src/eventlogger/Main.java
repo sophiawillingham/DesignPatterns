@@ -6,16 +6,16 @@ public class Main {
 
         Logger logger = Logger.getInstance();
 
-        // create example logs
+        // test console logging
         logger.log(LogLevel.INFO, "application started");
+
+        // test file logging
+        logger.enableFileLogging("logs.txt");
+
+        logger.log(LogLevel.INFO, "file logging started");
         logger.log(LogLevel.DEBUG, "checking settings");
         logger.log(LogLevel.ERROR, "unable to load file");
 
-        // display all previously logged messages
-        System.out.println("\nlog history:");
-
-        for (String entry : logger.getHistory()) {
-            System.out.println(entry);
-        }
+        System.out.println("logs saved to file");
     }
 }

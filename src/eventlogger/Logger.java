@@ -14,13 +14,16 @@ public class Logger {
     // use the console as the default output
     private LogOutput output = new ConsoleOutput();
 
-    // prevent other classes from creating new instances
     private Logger() {
     }
 
-    // return the same logger instance
     public static Logger getInstance() {
         return instance;
+    }
+
+    // enable file logging
+    public void enableFileLogging(String fileName) {
+        output = new FileOutput(fileName);
     }
 
     // log and store a message

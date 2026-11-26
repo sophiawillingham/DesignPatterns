@@ -6,8 +6,12 @@ public class Main {
 
         FormattingStrategy plainFormatter = new PlainTextFormatter();
         FormattingStrategy htmlFormatter = new HTMLFormatter();
+        MarkdownFormatter markdownFormatter = new MarkdownFormatter();
 
         System.out.println(plainFormatter.format(text));
         System.out.println(htmlFormatter.format(text));
+        System.out.println(markdownFormatter.format(text));
+        System.out.println(markdownFormatter.bold(text));
+        System.out.println(markdownFormatter.italic(text));
     }
 }

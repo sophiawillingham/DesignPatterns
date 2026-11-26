@@ -6,12 +6,19 @@ public class Main {
 
         Logger logger = Logger.getInstance();
 
-        // create example logs
-        logger.log(LogLevel.INFO, "application started");
-        logger.log(LogLevel.DEBUG, "checking settings");
+        // test console output
+        logger.log(LogLevel.INFO, "console logging started");
+
+        // switch to file output
+        logger.enableFileLogging("dynamic_logs.txt");
+        logger.log(LogLevel.DEBUG, "switched to file logging");
         logger.log(LogLevel.ERROR, "unable to load file");
 
-        // archive all logged messages
-        logger.archiveLogs("archive.txt");
+        // switch back to console output
+        logger.enableConsoleLogging();
+        logger.log(LogLevel.INFO, "switched back to console logging");
+
+        // verify all messages are stored
+        System.out.println("total messages: " + logger.getHistory().size());
     }
 }

@@ -23,9 +23,19 @@ public class Logger {
         return instance;
     }
 
-    // enable file logging safely
+    // change the output destination
+    public synchronized void setOutput(LogOutput output) {
+        this.output = output;
+    }
+
+    // enable console logging
+    public synchronized void enableConsoleLogging() {
+        setOutput(new ConsoleOutput());
+    }
+
+    // enable file logging
     public synchronized void enableFileLogging(String fileName) {
-        output = new FileOutput(fileName);
+        setOutput(new FileOutput(fileName));
     }
 
     // allow only one thread to log at a time

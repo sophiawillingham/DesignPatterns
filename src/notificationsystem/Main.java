@@ -7,7 +7,10 @@ public class Main {
         // create a basic notification
         Notification notification = new BasicNotification();
 
-        // send a notification
+        // add sms functionality
+        notification = new SMSNotification(notification);
+
+        // send the notification
         notification.send("system update available");
     }
 }

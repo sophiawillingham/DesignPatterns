@@ -7,8 +7,8 @@ public class Main {
         // create a basic notification
         Notification notification = new BasicNotification();
 
-        // add sms functionality
-        notification = new SMSNotification(notification);
+        // add email functionality
+        notification = new EmailNotification(notification);
 
         // send the notification
         notification.send("system update available");

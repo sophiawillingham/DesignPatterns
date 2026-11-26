@@ -17,7 +17,11 @@ public class Main {
             editor.saveDocument(text, "document.html");
 
             editor.setStrategy(new MarkdownFormatter());
+
             editor.saveDocument(text, "document.md");
+            editor.setStrategy(new XMLFormatter());
+            editor.saveDocument(text, "document.xml");
+            System.out.println(editor.formatDocument(text));
 
             System.out.println("Documents saved successfully!");
 

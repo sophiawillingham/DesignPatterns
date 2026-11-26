@@ -2,19 +2,29 @@ package eventlogger;
 
 public class Main {
 
-    public static void main(String[] args) throws InterruptedException {
+    public static void main(String[] args) {
 
         Logger logger = Logger.getInstance();
 
-        // test timestamps on different messages
+        // create a new output destination
+        MemoryOutput memoryOutput = new MemoryOutput();
+
+        // switch to the new output
+        logger.setOutput(memoryOutput);
+
         logger.log(LogLevel.INFO, "application started");
+        logger.log(LogLevel.DEBUG, "testing memory output");
+        logger.log(LogLevel.ERROR, "example error");
 
-        Thread.sleep(1000);
+        // display messages stored in memory
+        System.out.println("messages stored in memory:");
 
-        logger.log(LogLevel.DEBUG, "checking settings");
+        for (String message : memoryOutput.getMessages()) {
+            System.out.println(message);
+        }
 
-        Thread.sleep(1000);
-
-        logger.log(LogLevel.ERROR, "unable to load file");
+        // switch back to console output
+        logger.enableConsoleLogging();
+        logger.log(LogLevel.INFO, "console output restored");
     }
 }

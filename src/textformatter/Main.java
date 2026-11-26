@@ -2,9 +2,12 @@ package textformatter;
 
 public class Main {
     public static void main(String[] args) {
-        FormattingStrategy formatter = new PlainTextFormatter();
-
         String text = "Hello World!";
-        System.out.println(formatter.format(text));
+
+        FormattingStrategy plainFormatter = new PlainTextFormatter();
+        FormattingStrategy htmlFormatter = new HTMLFormatter();
+
+        System.out.println(plainFormatter.format(text));
+        System.out.println(htmlFormatter.format(text));
     }
 }

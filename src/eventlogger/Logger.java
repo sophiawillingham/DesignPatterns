@@ -52,6 +52,20 @@ public class Logger {
         return new ArrayList<>(history);
     }
 
+    // retrieve messages with a specific severity level
+    public synchronized List<String> getHistory(LogLevel level) {
+
+        List<String> filteredHistory = new ArrayList<>();
+
+        for (String entry : history) {
+            if (entry.startsWith("[" + level + "] ")) {
+                filteredHistory.add(entry);
+            }
+        }
+
+        return filteredHistory;
+    }
+
     // save the log history to an archive file
     public synchronized void archiveLogs(String fileName) {
         try (FileWriter writer = new FileWriter(fileName)) {

@@ -1,5 +1,7 @@
 package textformatter;
 
+import java.io.IOException;
+
 public class Main {
     public static void main(String[] args) {
 
@@ -8,12 +10,19 @@ public class Main {
         DocumentEditor editor =
                 new DocumentEditor(new PlainTextFormatter());
 
-        System.out.println(editor.formatDocument(text));
+        try {
+            editor.saveDocument(text, "document.txt");
 
-        editor.setStrategy(new HTMLFormatter());
-        System.out.println(editor.formatDocument(text));
+            editor.setStrategy(new HTMLFormatter());
+            editor.saveDocument(text, "document.html");
 
-        editor.setStrategy(new MarkdownFormatter());
-        System.out.println(editor.formatDocument(text));
+            editor.setStrategy(new MarkdownFormatter());
+            editor.saveDocument(text, "document.md");
+
+            System.out.println("Documents saved successfully!");
+
+        } catch (IOException e) {
+            System.out.println("Error saving documents.");
+        }
     }
 }

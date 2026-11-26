@@ -11,6 +11,9 @@ public class Logger {
     // store previously logged messages
     private final List<String> history = new ArrayList<>();
 
+    // use the console as the default output
+    private LogOutput output = new ConsoleOutput();
+
     // prevent other classes from creating new instances
     private Logger() {
     }
@@ -25,7 +28,7 @@ public class Logger {
         String entry = "[" + level + "] " + message;
 
         history.add(entry);
-        System.out.println(entry);
+        output.write(entry);
     }
 
     // return a copy of the log history

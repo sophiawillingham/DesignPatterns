@@ -6,9 +6,16 @@ public class Main {
 
         Logger logger = Logger.getInstance();
 
-        // test each severity level
+        // create example logs
         logger.log(LogLevel.INFO, "application started");
-        logger.log(LogLevel.DEBUG, "checking application settings");
+        logger.log(LogLevel.DEBUG, "checking settings");
         logger.log(LogLevel.ERROR, "unable to load file");
+
+        // display all previously logged messages
+        System.out.println("\nlog history:");
+
+        for (String entry : logger.getHistory()) {
+            System.out.println(entry);
+        }
     }
 }

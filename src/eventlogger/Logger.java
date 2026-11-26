@@ -2,6 +2,8 @@ package eventlogger;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.io.FileWriter;
+import java.io.IOException;
 
 public class Logger {
 
@@ -37,5 +39,21 @@ public class Logger {
     // safely return a copy of the log history
     public synchronized List<String> getHistory() {
         return new ArrayList<>(history);
+    }
+
+    // save the log history to an archive file
+    public synchronized void archiveLogs(String fileName) {
+        try (FileWriter writer = new FileWriter(fileName)) {
+
+            for (String entry : history) {
+                writer.write(entry + System.lineSeparator());
+            }
+
+            writer.flush();
+            System.out.println("logs archived successfully");
+
+        } catch (IOException e) {
+            System.err.println("unable to archive logs");
+        }
     }
 }

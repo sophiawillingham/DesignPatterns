@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 public class Logger {
 
@@ -15,6 +17,10 @@ public class Logger {
 
     // use the console as the default output
     private LogOutput output = new ConsoleOutput();
+
+    // define the timestamp format
+    private final DateTimeFormatter dateFormat =
+            DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
 
     private Logger() {
     }
@@ -38,9 +44,12 @@ public class Logger {
         setOutput(new FileOutput(fileName));
     }
 
-    // allow only one thread to log at a time
+    // log a message with its timestamp
     public synchronized void log(LogLevel level, String message) {
-        String entry = "[" + level + "] " + message;
+
+        String timestamp = LocalDateTime.now().format(dateFormat);
+
+        String entry = "[" + level + "] " + timestamp + " " + message;
 
         history.add(entry);
         output.write(entry);

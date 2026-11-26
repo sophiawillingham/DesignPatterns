@@ -2,23 +2,19 @@ package eventlogger;
 
 public class Main {
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws InterruptedException {
 
         Logger logger = Logger.getInstance();
 
-        // test console output
-        logger.log(LogLevel.INFO, "console logging started");
+        // test timestamps on different messages
+        logger.log(LogLevel.INFO, "application started");
 
-        // switch to file output
-        logger.enableFileLogging("dynamic_logs.txt");
-        logger.log(LogLevel.DEBUG, "switched to file logging");
+        Thread.sleep(1000);
+
+        logger.log(LogLevel.DEBUG, "checking settings");
+
+        Thread.sleep(1000);
+
         logger.log(LogLevel.ERROR, "unable to load file");
-
-        // switch back to console output
-        logger.enableConsoleLogging();
-        logger.log(LogLevel.INFO, "switched back to console logging");
-
-        // verify all messages are stored
-        System.out.println("total messages: " + logger.getHistory().size());
     }
 }

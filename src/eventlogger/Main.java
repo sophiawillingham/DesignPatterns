@@ -4,11 +4,11 @@ public class Main {
 
     public static void main(String[] args) {
 
-        // request the logger twice
-        Logger logger1 = Logger.getInstance();
-        Logger logger2 = Logger.getInstance();
+        Logger logger = Logger.getInstance();
 
-        // check that both variables reference the same instance
-        System.out.println(logger1 == logger2);
+        // test each severity level
+        logger.log(LogLevel.INFO, "application started");
+        logger.log(LogLevel.DEBUG, "checking application settings");
+        logger.log(LogLevel.ERROR, "unable to load file");
     }
 }

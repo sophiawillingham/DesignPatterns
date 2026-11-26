@@ -12,4 +12,9 @@ public class Logger {
     public static Logger getInstance() {
         return instance;
     }
+
+    // log a message with its severity level
+    public void log(LogLevel level, String message) {
+        System.out.println("[" + level + "] " + message);
+    }
 }

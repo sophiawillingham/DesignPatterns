@@ -21,21 +21,21 @@ public class Logger {
         return instance;
     }
 
-    // enable file logging
-    public void enableFileLogging(String fileName) {
+    // enable file logging safely
+    public synchronized void enableFileLogging(String fileName) {
         output = new FileOutput(fileName);
     }
 
-    // log and store a message
-    public void log(LogLevel level, String message) {
+    // allow only one thread to log at a time
+    public synchronized void log(LogLevel level, String message) {
         String entry = "[" + level + "] " + message;
 
         history.add(entry);
         output.write(entry);
     }
 
-    // return a copy of the log history
-    public List<String> getHistory() {
+    // safely return a copy of the log history
+    public synchronized List<String> getHistory() {
         return new ArrayList<>(history);
     }
 }

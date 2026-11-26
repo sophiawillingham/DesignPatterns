@@ -2,20 +2,35 @@ package eventlogger;
 
 public class Main {
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws InterruptedException {
 
         Logger logger = Logger.getInstance();
 
-        // test console logging
-        logger.log(LogLevel.INFO, "application started");
+        // create a task that logs 100 messages
+        Runnable task = () -> {
+            for (int i = 0; i < 100; i++) {
+                logger.log(LogLevel.INFO,
+                        Thread.currentThread().getName() + " message " + i);
+            }
+        };
 
-        // test file logging
-        logger.enableFileLogging("logs.txt");
+        // create three threads
+        Thread thread1 = new Thread(task, "thread 1");
+        Thread thread2 = new Thread(task, "thread 2");
+        Thread thread3 = new Thread(task, "thread 3");
 
-        logger.log(LogLevel.INFO, "file logging started");
-        logger.log(LogLevel.DEBUG, "checking settings");
-        logger.log(LogLevel.ERROR, "unable to load file");
+        // start all three threads
+        thread1.start();
+        thread2.start();
+        thread3.start();
 
-        System.out.println("logs saved to file");
+        // wait for all threads to finish
+        thread1.join();
+        thread2.join();
+        thread3.join();
+
+        // check that no messages were lost
+        System.out.println("\ntotal messages: " + logger.getHistory().size());
+        System.out.println("test passed: " + (logger.getHistory().size() == 300));
     }
 }

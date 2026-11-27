@@ -1,33 +1,43 @@
 package notificationsystem;
 
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.function.Function;
+
 public class NotificationPreferences {
 
-    private boolean sms;
-    private boolean email;
-    private boolean slack;
+    // store the user's selected notification channels
+    private final Map<String, Function<Notification, Notification>>
+            channels = new LinkedHashMap<>();
 
-    // set the user's notification preferences
     public NotificationPreferences(boolean sms, boolean email, boolean slack) {
-        this.sms = sms;
-        this.email = email;
-        this.slack = slack;
+
+        if (sms) {
+            addChannel("sms", SMSNotification::new);
+        }
+
+        if (email) {
+            addChannel("email", EmailNotification::new);
+        }
+
+        if (slack) {
+            addChannel("slack", SlackNotification::new);
+        }
     }
 
-    // build a notification based on user preferences
+    // add a notification channel
+    public void addChannel(String name,
+                           Function<Notification, Notification> channel) {
+        channels.put(name, channel);
+    }
+
+    // build a notification using the selected channels
     public Notification createNotification() {
 
         Notification notification = new BasicNotification();
 
-        if (sms) {
-            notification = new SMSNotification(notification);
-        }
-
-        if (email) {
-            notification = new EmailNotification(notification);
-        }
-
-        if (slack) {
-            notification = new SlackNotification(notification);
+        for (Function<Notification, Notification> channel : channels.values()) {
+            notification = channel.apply(notification);
         }
 
         return notification;

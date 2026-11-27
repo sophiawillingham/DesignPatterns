@@ -7,12 +7,7 @@ public class SMSNotification extends NotificationDecorator {
     }
 
     @Override
-    public void send(String message) {
-
-        // send the original notification
-        super.send(message);
-
-        // send an sms notification
-        System.out.println("sms: " + message);
+    protected String getChannelName() {
+        return "sms";
     }
 }

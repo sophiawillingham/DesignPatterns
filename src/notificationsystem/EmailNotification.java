@@ -7,12 +7,7 @@ public class EmailNotification extends NotificationDecorator {
     }
 
     @Override
-    public void send(String message) {
-
-        // send the original notification
-        super.send(message);
-
-        // send an email notification
-        System.out.println("email: " + message);
+    protected String getChannelName() {
+        return "email";
     }
 }

@@ -7,12 +7,7 @@ public class WhatsAppNotification extends NotificationDecorator {
     }
 
     @Override
-    public void send(String message) {
-
-        // send the original notification
-        super.send(message);
-
-        // send a whatsapp notification
-        System.out.println("whatsapp: " + message);
+    protected String getChannelName() {
+        return "whatsapp";
     }
 }

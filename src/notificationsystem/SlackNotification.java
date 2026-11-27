@@ -7,12 +7,7 @@ public class SlackNotification extends NotificationDecorator {
     }
 
     @Override
-    public void send(String message) {
-
-        // send the original notification
-        super.send(message);
-
-        // send a slack notification
-        System.out.println("slack: " + message);
+    protected String getChannelName() {
+        return "slack";
     }
 }

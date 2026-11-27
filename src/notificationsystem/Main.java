@@ -4,13 +4,19 @@ public class Main {
 
     public static void main(String[] args) {
 
-        // create a basic notification
-        Notification notification = new BasicNotification();
+        // create preferences for the first user
+        NotificationPreferences user1 =
+                new NotificationPreferences(true, false, true);
 
-        // add slack functionality
-        notification = new SlackNotification(notification);
+        // create preferences for the second user
+        NotificationPreferences user2 =
+                new NotificationPreferences(false, true, false);
 
-        // send the notification
-        notification.send("system update available");
+        // send notifications based on preferences
+        System.out.println("user 1:");
+        user1.createNotification().send("system update available");
+
+        System.out.println("\nuser 2:");
+        user2.createNotification().send("system update available");
     }
 }

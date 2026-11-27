@@ -4,14 +4,14 @@ public class Main {
 
     public static void main(String[] args) {
 
-        // create notification preferences
+        // enable all three notification channels
         NotificationPreferences preferences =
-                new NotificationPreferences(true, true, false);
+                new NotificationPreferences(true, true, true);
 
-        // add a new notification channel
-        preferences.addChannel("whatsapp", WhatsAppNotification::new);
+        // create a notification with multiple channels
+        Notification notification = preferences.createNotification();
 
-        // send notifications through the selected channels
-        preferences.createNotification().send("system update available");
+        // send one message through all selected channels
+        notification.send("important system update");
     }
 }

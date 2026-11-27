@@ -4,16 +4,24 @@ public class Main {
 
     public static void main(String[] args) {
 
-        // create preferences with multiple channels
+        // create notification preferences
         NotificationPreferences preferences =
-                new NotificationPreferences(true, true, true);
+                new NotificationPreferences(true, true, false);
 
-        preferences.addChannel("whatsapp", WhatsAppNotification::new);
+        // send the first notification
+        preferences.createNotification().send("system update available");
 
-        Notification notification = preferences.createNotification();
+        // add another notification channel
+        preferences.addChannel("slack", SlackNotification::new);
 
-        // reuse the same notification object
-        notification.send("system update available");
-        notification.send("maintenance scheduled");
+        // send the second notification
+        preferences.createNotification().send("maintenance scheduled");
+
+        // display notification history
+        System.out.println("\nnotification history:");
+
+        for (String entry : preferences.getHistory()) {
+            System.out.println(entry);
+        }
     }
 }

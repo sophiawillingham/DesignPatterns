@@ -7,8 +7,8 @@ public class Main {
         // create a basic notification
         Notification notification = new BasicNotification();
 
-        // add email functionality
-        notification = new EmailNotification(notification);
+        // add slack functionality
+        notification = new SlackNotification(notification);
 
         // send the notification
         notification.send("system update available");
